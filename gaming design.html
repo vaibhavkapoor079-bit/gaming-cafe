@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming Lounge | Premium Esports Arena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables for easy color changes */
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: #1f2833;
+            --primary-accent: #66fcf1;
+            --secondary-accent: #45a29e;
+            --text-main: #c5c6c7;
+            --text-light: #ffffff;
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: var(--font-heading);
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(11, 12, 16, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--surface-color);
+            backdrop-filter: blur(5px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary-accent);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--primary-accent);
+            border: 2px solid var(--primary-accent);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover, .btn-primary {
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--primary-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(102, 252, 241, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .section-title span {
+            color: var(--primary-accent);
+        }
+
+        /* Hardware/Features Section */
+        .features {
+            padding: 100px 0;
+            background-color: var(--bg-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--surface-color);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-accent);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(102, 252, 241, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background-color: #141a21; /* Slightly lighter for contrast */
+        }
+
+        .price-card {
+            background-color: var(--surface-color);
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary-accent);
+            transform: scale(1.05);
+        }
+
+        .price-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            padding: 5px 15px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 20px;
+        }
+
+        .price-card:hover {
+            box-shadow: 0 0 25px rgba(102, 252, 241, 0.2);
+        }
+
+        .price {
+            font-size: 3rem;
+            color: var(--text-light);
+            font-family: var(--font-heading);
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .price-features li {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(197, 198, 199, 0.1);
+            padding-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-color);
+            padding: 60px 0 20px;
+            border-top: 1px solid var(--surface-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            color: var(--primary-accent);
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--surface-color);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real site, add a hamburger menu with JS */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .price-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">NEXUS</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#specs">Hardware</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#pricing" class="btn btn-primary">Book a PC</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Level Up Your <span>Gaming</span> Experience</h1>
+            <p>High-end RTX 4090 rigs, 240Hz monitors, hyper-fast fiber internet, and a premium atmosphere designed for hardcore gamers and esports enthusiasts.</p>
+            <a href="#pricing" class="btn btn-primary">Reserve Your Station</a>
+            <a href="#specs" class="btn" style="margin-left: 15px;">View Specs</a>
+        </div>
+    </section>
+
+    <section class="features" id="specs">
+        <div class="container">
+            <h2 class="section-title">The <span>Ultimate</span> Setup</h2>
+            <div class="grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>Beast Tier PCs</h3>
+                    <p>Equipped with Intel Core i9 processors, RTX 4090 GPUs, and 64GB RAM to run any game at maximum settings.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-desktop"></i>
+                    <h3>240Hz Displays</h3>
+                    <p>Gain the competitive edge with our 27-inch 1440p 240Hz monitors. Zero lag, zero ghosting.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-wifi"></i>
+                    <h3>Gigabit Fiber</h3>
+                    <p>Dedicated symmetric 10Gbps fiber optic connection ensuring single-digit ping and zero packet loss.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <h3>Pro Peripherals</h3>
+                    <p>Mechanical keyboards, ultra-lightweight esports mice, and studio-grade surround sound headsets.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-couch"></i>
+                    <h3>Premium Comfort</h3>
+                    <p>Ergonomic gaming chairs engineered for perfect posture during extended gaming marathons.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-burger"></i>
+                    <h3>Cafe & Lounge</h3>
+                    <p>Stay fueled with our selection of energy drinks, freshly brewed coffee, and hot snacks delivered to your desk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Choose Your <span>Pass</span></h2>
+            <div class="grid">
+                <div class="price-card">
+                    <h3>Casual Gamer</h3>
+                    <div class="price">$5 <span>/ hour</span></div>
+                    <ul class="price-features">
+                        <li>Access to Standard PCs</li>
+                        <li>144Hz Monitors</li>
+                        <li>Standard Peripherals</li>
+                        <li>Lounge Access</li>
+                    </ul>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+
+                <div class="price-card featured">
+                    <h3>Night Owl Pass</h3>
+                    <div class="price">$25 <span>/ 8 hours</span></div>
+                    <ul class="price-features">
+                        <li>Access to VIP Area</li>
+                        <li>RTX 4090 & 240Hz Monitors</li>
+                        <li>1 Free Energy Drink</li>
+                        <li>Valid 10 PM to 6 AM</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Claim Offer</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Weekend Warrior</h3>
+                    <div class="price">$45 <span>/ 24 hrs</span></div>
+                    <ul class="price-features">
+                        <li>Any Station Selection</li>
+                        <li>Priority Queue</li>
+                        <li>Discount on Food & Drink</li>
+                        <li>Valid all Weekend</li>
+                    </ul>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">NEXUS</a>
+                    <p style="margin-top: 15px;">The premier destination for competitive and casual gamers. Eat, sleep, game, repeat.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-discord"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitch"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Location</h3>
+                    <p><i class="fa-solid fa-location-dot" style="color: var(--primary-accent); margin-right: 10px;"></i> 123 Cyber Blvd, Tech District</p>
+                    <p><i class="fa-solid fa-phone" style="color: var(--primary-accent); margin-right: 10px;"></i> (555) 123-4567</p>
+                    <p><i class="fa-solid fa-envelope" style="color: var(--primary-accent); margin-right: 10px;"></i> info@nexuslounge.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Hours of Operation</h3>
+                    <p><strong>Mon - Thu:</strong> 10:00 AM - 2:00 AM</p>
+                    <p><strong>Fri - Sun:</strong> 24 Hours</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Nexus Gaming Lounge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
